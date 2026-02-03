@@ -4,32 +4,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Be My Valentine?</title>
-    <link rel="stylesheet" href="style.css">
+    <title>A Question For You</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Quick Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
 <body>
-    <div class="container">
-        <div id="question-box">
-            <h1 class="title">Will you be my Valentine? 💖</h1>
+
+    <!-- Valentine Landing Section -->
+    <section id="valentine-landing">
+        <div class="glass-card">
+            <h1 class="question">Will you be my Valentine? ❤️</h1>
             <div class="buttons">
-                <button id="yes-btn" class="btn yes-btn">Yes</button>
-                <button id="no-btn" class="btn no-btn">No</button>
+                <button id="yes-btn">Yes, I'd love to!</button>
+                <button id="no-btn">No</button>
             </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (Hidden initially) -->
+    <section id="main-gallery" class="hidden">
+        <header class="gallery-header">
+            <h1>I love you ❤️ Ramya</h1>
+            <h1> These are </h1>
+            <h1>Our Beautiful Moments</h1>
+
+            <p>Every picture tells a story of us.</p>
+        </header>
+
+        <div class="flex-gallery">
+            <!-- Images will be injected here by JS -->
         </div>
 
-        <div id="success-box" class="hidden">
-            <h1 class="title">I Love You! ❤️Ramya </h1>
-            <p class="subtitle">Warm Welcome to my Life</p>
-            <div class="meme-container">
-                <img src="meme.png" alt="Good choice meme" class="meme-img">
-            </div>
-        </div>
-    </div>
+        <footer class="gallery-footer">
+            <p>Made with ❤️ for you</p>
+        </footer>
+    </section>
+
     <script src="script.js"></script>
 </body>
 

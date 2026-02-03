@@ -1,139 +1,182 @@
-/* Global Styles */
-body {
+:root {
+    --primary: #e84393;
+    --primary-gradient: linear-gradient(45deg, #e84393, #d63031);
+    --bg-color: #ffe6e9;
+    --glass: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --text: #2d3436;
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-color);
+    background: radial-gradient(circle at center, #ffdce0, #ffb8c5);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--text);
+}
+
+/* Landing Section */
+#valentine-landing {
     height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%);
-    font-family: 'Quicksand', sans-serif;
-    overflow: hidden;
-    /* Prevent scrollbars when button moves */
-}
-
-.container {
     text-align: center;
     position: relative;
-    width: 100%;
-    max-width: 600px;
 }
 
-/* Typography */
-.title {
-    font-family: 'Pacifico', cursive;
-    color: #ff4d6d;
-    font-size: 3rem;
-    margin-bottom: 2rem;
-    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
-    animation: bounceIn 1s ease;
+.glass-card {
+    position: relative;
+    /* Context for absolute button */
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    padding: 4rem;
+    box-shadow: var(--shadow);
+    max-width: 90%;
+    /* Ensure it doesn't touch edges */
+    /* Keep button inside visual border if it tries to clip */
+    transition: all 0.3s ease;
 }
 
-.subtitle {
-    font-family: 'Pacifico', cursive;
-    color: #ff4d6d;
-    font-size: 2rem;
-    margin-top: -1rem;
-    margin-bottom: 2rem;
+.question {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: #d63031;
+    margin-bottom: 3rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* Buttons */
 .buttons {
     display: flex;
     justify-content: center;
     gap: 2rem;
     position: relative;
-    min-height: 60px;
-    /* Space for buttons */
+    /* Essential for absolute positioning of 'No' button context if needed */
 }
 
-.btn {
-    padding: 15px 40px;
-    font-size: 1.5rem;
+button {
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
     border: none;
     border-radius: 50px;
     cursor: pointer;
-    font-family: 'Quicksand', sans-serif;
-    font-weight: 700;
     transition: transform 0.2s, box-shadow 0.2s;
-    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
 }
 
-.yes-btn {
-    background-color: #ff4d6d;
+#yes-btn {
+    background: var(--primary-gradient);
     color: white;
+    box-shadow: 0 4px 15px rgba(232, 67, 147, 0.4);
 }
 
-.yes-btn:hover {
-    transform: scale(1.1);
-    box-shadow: 0 6px 20px rgba(255, 77, 109, 0.5);
+#yes-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(232, 67, 147, 0.6);
 }
 
-.no-btn {
-    background-color: white;
-    color: #ff4d6d;
-    border: 2px solid #ff4d6d;
-    /* transition: top 0.3s, left 0.3s; removed transition for instant jump or keep it for smooth glide */
+#no-btn {
+    background: white;
+    color: var(--text);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    /* Needs to be absolute to move freely eventually, handled in JS or change to absolute on hover */
 }
 
-/* Success State */
+/* Gallery Section */
 .hidden {
-    display: none;
+    display: none !important;
 }
 
-.meme-container {
-    margin-top: 20px;
-    animation: fadeIn 1s ease;
-}
-
-.meme-img {
-    max-width: 90%;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    border: 5px solid white;
-}
-
-/* Animations */
-@keyframes bounceIn {
-    0% {
-        opacity: 0;
-        transform: scale(0.3);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.05);
-    }
-
-    70% {
-        transform: scale(0.9);
-    }
-
-    100% {
-        transform: scale(1);
-    }
+#main-gallery {
+    padding: 2rem;
+    opacity: 0;
+    animation: fadeIn 1.5s forwards;
 }
 
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
     to {
         opacity: 1;
-        transform: translateY(0);
     }
 }
 
-/* Responsive */
-@media (max-width: 600px) {
-    .title {
+.gallery-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    margin-top: 1rem;
+}
+
+.gallery-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: #d63031;
+    margin-bottom: 0.5rem;
+}
+
+.flex-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    /* Space between photos */
+}
+
+.gallery-item {
+    /* Flex grow allows resizing, but we want natural aspect ratio priority */
+    flex: 0 1 auto;
+    /* Don't grow too wild, allow shrink */
+    margin-bottom: 10px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+    background: white;
+    padding: 10px;
+    /* Polaroid style border */
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    z-index: 10;
+}
+
+.gallery-item img {
+    /* Critical for "No zoom, exact width and height" - keep original dimensions mostly, but max-width for screen */
+    display: block;
+    max-width: 100%;
+    height: auto;
+    /* Max height constraint to prevent massive vertical images from taking over? 
+       User said "exact width and height", but on a phone a 4000px wide image must shrink.
+       "max-width: 100%" handles the shrinking. 
+       "height: auto" preserves ratio. */
+    max-height: 80vh;
+    /* Sanity check for massive portrait photos */
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .question {
         font-size: 2rem;
     }
 
-    .btn {
-        padding: 10px 30px;
-        font-size: 1.2rem;
+    .buttons {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .glass-card {
+        padding: 2rem;
     }
 }
