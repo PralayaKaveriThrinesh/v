@@ -1,0 +1,139 @@
+/* Global Styles */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%);
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+    /* Prevent scrollbars when button moves */
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Typography */
+.title {
+    font-family: 'Pacifico', cursive;
+    color: #ff4d6d;
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+    animation: bounceIn 1s ease;
+}
+
+.subtitle {
+    font-family: 'Pacifico', cursive;
+    color: #ff4d6d;
+    font-size: 2rem;
+    margin-top: -1rem;
+    margin-bottom: 2rem;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    position: relative;
+    min-height: 60px;
+    /* Space for buttons */
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+}
+
+.yes-btn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+.yes-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 77, 109, 0.5);
+}
+
+.no-btn {
+    background-color: white;
+    color: #ff4d6d;
+    border: 2px solid #ff4d6d;
+    /* transition: top 0.3s, left 0.3s; removed transition for instant jump or keep it for smooth glide */
+}
+
+/* Success State */
+.hidden {
+    display: none;
+}
+
+.meme-container {
+    margin-top: 20px;
+    animation: fadeIn 1s ease;
+}
+
+.meme-img {
+    max-width: 90%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border: 5px solid white;
+}
+
+/* Animations */
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    70% {
+        transform: scale(0.9);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    .btn {
+        padding: 10px 30px;
+        font-size: 1.2rem;
+    }
+}
